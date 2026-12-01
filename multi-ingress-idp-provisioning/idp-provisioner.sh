@@ -315,12 +315,13 @@ print_providers(){
   fi
 
   jq -r '
-  ["handle", "domain name", "issuer"],
+  ["provider-id", "handle", "domain name", "issuer"],
     (
       if has("providers") then .providers[]
       else .
       end
       | [
+          .id,
           .extraInfo.handle,
           .extraInfo.domain,
           .metadata.issuer
